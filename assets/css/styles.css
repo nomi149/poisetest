@@ -1,0 +1,161 @@
+:root {
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+.tracking-1 {
+  letter-spacing: 0.5px;
+}
+
+.nav-elevate {
+  transition: box-shadow 0.25s ease;
+}
+.nav-elevate.scrolled {
+  box-shadow: var(--shadow-sm);
+}
+
+.lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.myReveal2 {
+  background-color: blueviolet;
+}
+
+.myReveal2:hover {
+  background-color: orange;
+  color: white;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.back-to-top {
+  transition: transform 0.2s ease;
+}
+.back-to-top:hover {
+  transform: translateY(-2px);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(13, 110, 253, 0.45);
+  outline-offset: 2px;
+}
+
+/* ===== Modern table UI ===== */
+.table-modern {
+  border-radius: 0.6rem;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.table-modern thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, #ffffff, #f7f7f7);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.04);
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.table-modern tbody tr {
+  transition: background-color 0.15s ease, transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.table-modern tbody tr:hover {
+  background-color: rgba(13, 110, 253, 0.06); /* bs-primary at ~6% */
+}
+
+.table-modern th.sortable {
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  padding-right: 1.75rem; /* space for indicator */
+}
+
+.table-modern th.sortable::after {
+  content: "\F282"; /* bi-arrow-down-up */
+  font-family: "bootstrap-icons";
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.45;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.table-modern th.sort-asc::after {
+  content: "\F128"; /* bi-caret-up-fill */
+  opacity: 0.9;
+}
+
+.table-modern th.sort-desc::after {
+  content: "\F12C"; /* bi-caret-down-fill */
+  opacity: 0.9;
+}
+
+.table-modern td.sorted,
+.table-modern th.sorted {
+  background-color: rgba(13, 110, 253, 0.08);
+}
+
+/* Truncate long cells gracefully on desktop; reveal on hover */
+@media (min-width: 576px) {
+  .table-modern td {
+    max-width: 520px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .table-modern td:hover {
+    white-space: normal;
+    overflow: visible;
+  }
+}
+
+/* Mobile: transform rows into cards with labels */
+@media (max-width: 575.98px) {
+  .table-modern thead {
+    display: none;
+  }
+  .table-modern,
+  .table-modern tbody,
+  .table-modern tr,
+  .table-modern td {
+    display: block;
+    width: 100%;
+  }
+  .table-modern tr {
+    background: #fff;
+    margin: 0 0 0.9rem 0;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 0.6rem;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+    padding: 0.25rem 0.25rem 0.35rem;
+  }
+  .table-modern td {
+    display: grid;
+    grid-template-columns: 36% 64%;
+    gap: 0.75rem;
+    padding: 0.55rem 0.9rem;
+    white-space: normal;
+  }
+  .table-modern td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #0d6efd;
+  }
+}
